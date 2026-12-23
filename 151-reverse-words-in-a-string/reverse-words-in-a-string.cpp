@@ -1,22 +1,26 @@
 class Solution {
 public:
-   
     string reverseWords(string s) {
-        stringstream ss(s);
-        string token;
-        vector<string> ans;
-        
-        while(ss>>token){
-            if(ans.size()!=0){
-                ans.push_back(" ");
+
+            reverse(s.begin(),s.end());
+            int idx=0;
+            for(int i=0;i<s.size();i++){
+                if(s[i]!=' '){
+                    if(idx!=0)s[idx++]=' ';
+
                 }
-            ans.push_back(token);
-        }
-        reverse(ans.begin(),ans.end());
-        string res="";
-        for(auto s:ans){
-            res+=s;
-        }
-        return res;
+                int start=idx;
+                while(i<s.size() && s[i]!=' '){
+                    s[idx++]=s[i++];
+                }
+
+                reverse(s.begin()+start,s.begin()+idx);
+                
+                
+            }
+            s.resize(idx);
+            return s;
+
+        
     }
 };
