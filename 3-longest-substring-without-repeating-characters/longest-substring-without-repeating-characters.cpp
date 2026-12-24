@@ -1,17 +1,20 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        vector<int>last(128,-1);
         int left=0;
         int ans=0;
-        for(int right=0;right<s.size();right++){
-            if(last[s[right]]>=left){
-                left=last[s[right]]+1;
-            }
-            last[s[right]]=right;
-            ans=max(ans,right-left+1);
-        }
-    return ans;
-    }
+        vector<int>mp(128,-1);
+        if(s.size()==1) return 1;
+        for(int r=0;r<s.size();r++){
+           
+            if(mp[s[r]]>=left){
+                left=mp[s[r]]+1;
 
+            }
+            mp[s[r]]=r;
+            ans=max(ans,r-left+1);
+        }
+        return ans;
+
+    }
 };
