@@ -1,45 +1,43 @@
 class MyQueue {
+private:
+stack<int>instack,outstack;
+void shift(){
+    if(instack.empty()) return ;
+    if(outstack.empty()){
+        while(!instack.empty()){
+            outstack.push(instack.top());
+            instack.pop();
+        }
+    }
+}
 public:
-stack<int> in,out;
     MyQueue() {
-      
 
+        
     }
     
     void push(int x) {
-        in.push(x);
+        instack.push(x);
     }
     
     int pop() {
-        
-        if(out.empty() && !in.empty()){
-            while(!in.empty()){
-                out.push(in.top());
-                in.pop();
-            }
-            
-        }
+        if(empty()) return -1;
 
-        int ele=out.top();
-            out.pop();
-            return ele;
+        shift();
+        int frontval=outstack.top();
+        outstack.pop();
+        return frontval;
     }
     
     int peek() {
-        if(out.empty() && !in.empty()){
-            while(!in.empty()){
-                out.push(in.top());
-                in.pop();
-            }
-            
-        }
-
-        int ele=out.top();
-            return ele;
+        if(empty()) return -1;
+        shift();
+        int frontval=outstack.top();
+        return frontval;
     }
     
     bool empty() {
-        return in.empty() && out.empty();
+         return instack.empty() &&  outstack.empty();
     }
 };
 
