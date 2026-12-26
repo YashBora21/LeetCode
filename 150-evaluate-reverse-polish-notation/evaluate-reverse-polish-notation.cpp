@@ -1,31 +1,33 @@
 class Solution {
 public:
-    long long opt(long long num1,long long num2,char op){
-        if (op == '+') return num2 + num1;
-        if (op == '-') return num2 - num1; 
-        if (op == '*') return num2 * num1;
-        if (op == '/') return num2 / num1; // Order matters: num2 comes first!
-        return 0;
-        
+    int res(int num1,int num2,char op){
+        if(op=='+'){
+            return num1+num2;
+        }
+        else if(op=='-'){
+            return num2-num1;
+        }
+        else if(op=='*'){
+            return num2*num1;
+        }
+        else if(op=='/'){
+            if(num1!=0)
+            return num2/num1;
+        }
+        return -1;
+
     }
     int evalRPN(vector<string>& tokens) {
-        stack<int> st;
-        long long ans=0;
-        for(auto i:tokens){
+        stack<int>st;
+       for (const string i : tokens) {
             if (i == "+" || i == "-" || i == "*" || i == "/") {
-            if (st.size() >= 2) { 
-                long long num1 = st.top(); st.pop(); 
-                long long num2 = st.top(); st.pop(); 
-                
-                 ans = opt(num1, num2, i[0]);
-                st.push(ans);
-            }
-            }
-            else{
+                int num1 = st.top(); st.pop();
+                int num2 = st.top(); st.pop();
+                st.push(res(num1, num2, i[0]));
+            } else {
                 st.push(stoi(i));
             }
         }
         return st.top();
-
     }
 };
