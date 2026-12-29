@@ -1,4 +1,2 @@
 # Write your MySQL query statement below
-select employee_id from Employees where salary<30000 and manager_id not in
-(SELECT employee_id 
-      FROM Employees   )  order by employee_id;
+select e.employee_id  from employees e left join  employees e1 on  e.manager_id=e1.employee_id  where e.salary<30000 and   e.manager_id is not null and e1.employee_id is  NULL order by e.employee_id ASC;
