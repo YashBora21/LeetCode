@@ -9,7 +9,7 @@ public:
             in[v]++;
             out[u]++;
         }
-        for(int i=1;i<=n;i++){
+        for(int i=1;i<n+1;i++){
             if(in[i]==n-1 && out[i]==0){
                 return i;
             }
