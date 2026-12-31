@@ -1,51 +1,37 @@
 class Solution {
 public:
-    void bfs(unordered_map<int,list<int>>&adj,vector<int>&ans,vector<int>&indegree){
-        queue<int>q;
-        for(int i=0;i<indegree.size();i++){
-            if(indegree[i]==0){
-                q.push(i);
-            }
+    bool dfs(int src,unordered_map<int,list<int>>&adj,vector<bool>&visited,vector<bool>&pathvisited,vector<int>&ans){
+        if(pathvisited[src]) return true;
+        if(visited[src]) return false;
+        pathvisited[src]=true;
+        visited[src]=true;
+
+        for(auto i:adj[src]){
+
+        if(dfs(i,adj,visited,pathvisited,ans))return true;
         }
-        while(!q.empty()){
-            
-                int frontnode=q.front();q.pop();
-                ans.push_back(frontnode);
-                for(auto i:adj[frontnode]){
-                    indegree[i]--;
-                    if(indegree[i]==0){
-                         q.push(i);
-                       
-                    }
-                }
-            
-        }
-        
+        ans.push_back(src);
+        pathvisited[src]=false;
+        return false;
     }
-    void build(vector<vector<int>>& prerequisites,unordered_map<int,list<int>>&adj){
+    void build(unordered_map<int,list<int>>&adj,vector<vector<int>>& prerequisites){
         for(auto i:prerequisites){
             int u=i[0];
             int v=i[1];
             adj[v].push_back(u);
+            
         }
     }
-    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
-        unordered_map<int,list<int>> adj;
-        build(prerequisites,adj);
-        
+    vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites)  {
+        unordered_map<int,list<int>>adj;
+        build(adj,prerequisites);
+        vector<bool>visited(numCourses,false),pathvisited(numCourses,false);
         vector<int>ans;
-        vector<int>indegree(numCourses);
-        for(auto i:adj){
-            for(auto j:i.second){
-                indegree[j]++;
-            }
-        }
-        
-
-        bfs(adj,ans,indegree);
-       
-        
-        if(ans.size()!=numCourses) return {};
-        else return ans;
+        for(int i=0;i<numCourses;i++){
+            if(dfs(i,adj,visited,pathvisited,ans)) return {};
+        } 
+        reverse(ans.begin(),ans.end());
+        return ans;    
     }
+    
 };
