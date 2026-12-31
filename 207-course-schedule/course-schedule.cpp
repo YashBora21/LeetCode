@@ -1,46 +1,34 @@
 class Solution {
 public:
-    bool dfs(unordered_map<int,list<int>> &adj,unordered_map<int,bool>&visited,unordered_map<int,bool>&pathvisited,int node){
-        visited[node]=true;
-        
-        pathvisited[node]=true;
+    bool dfs(int src,unordered_map<int,list<int>>&adj,vector<bool>&visited,vector<bool>&pathvisited){
+        if(pathvisited[src]) return true;
+        if(visited[src]) return false;
+        pathvisited[src]=true;
+        visited[src]=true;
 
-        
-
-        
-        for(auto i:adj[node]){
-            if(!visited[i]){
-                if(dfs(adj,visited,pathvisited,i))return true;
-            }
-            else if(pathvisited[i]){
-                return true;
-            }
+        for(auto i:adj[src]){
             
+        if(dfs(i,adj,visited,pathvisited))return true;
         }
-        //after visiting all path mark visited false
-        pathvisited[node]=false;
+        pathvisited[src]=false;
         return false;
     }
-    void build(vector<vector<int>>& prerequisites,unordered_map<int,list<int>> &adj){
+    void build(unordered_map<int,list<int>>&adj,vector<vector<int>>& prerequisites){
         for(auto i:prerequisites){
             int u=i[0];
             int v=i[1];
             adj[v].push_back(u);
+            
         }
     }
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        if(prerequisites.size()==1 ||prerequisites.size()==0) return true;
-        unordered_map<int,list<int>> adj;
-        build(prerequisites,adj);
-        unordered_map<int,bool>visited;
-        unordered_map<int,bool>pathvisited;
+        unordered_map<int,list<int>>adj;
+        build(adj,prerequisites);
+        vector<bool>visited(numCourses,false),pathvisited(numCourses,false);
         for(int i=0;i<numCourses;i++){
-            if(!visited[i]){
-                if(dfs(adj,visited,pathvisited,i))return false;
-                
-            }
-            
-        }
-        return true;
+            if(dfs(i,adj,visited,pathvisited)) return false;
+        } 
+        return true;    
     }
+    
 };
